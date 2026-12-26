@@ -3,277 +3,642 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="description" content="A Front-End Developer looking for opportunities">
+    <meta name="description" content="Rituparna Das builds Python automation and developer tools for enterprise storage and disaster recovery teams.">
     <meta name="keywords" content="resume,cv,Rituparna Das">
     <meta name="author" content="Rituparna Das">
     <meta name="robots" content="noindex">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <!-- <link href="https://unpkg.com/tailwindcss@^1.0/dist/tailwind.min.css" rel="stylesheet"> -->
-    <link rel="stylesheet" href="./build.css">
-    <link href="./fira-go.css" rel="stylesheet">
-    <title>Rituparna - Resume</title>
+    <title>Rituparna Das | Résumé</title>
     <style>
-        .font-firago {
-            font-family: FiraGO, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+        :root {
+            color-scheme: light;
+            --paper: #f6f5ef;
+            --ink: #18241d;
+            --muted: #49594f;
+            --rule: #d5dacf;
+            --forest: #101b16;
+            --light: #f7f8ed;
+            --accent: #deefab;
+            --green: #315a3a;
+            --gutter: clamp(1rem, 5vw, 4rem);
+            --section-gap: clamp(1.25rem, 2vw, 1.75rem);
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+            scroll-padding-top: 4.5rem;
         }
-        
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        body, h1, h2, h3, p, ul, dl, dd {
+            margin: 0;
+        }
+
+        body {
+            background: var(--paper);
+            color: var(--ink);
+            font-size: 1rem;
+            line-height: 1.48;
+            overflow-wrap: anywhere;
+        }
+
+        ::selection {
+            background: var(--accent);
+            color: var(--ink);
+        }
+
+        a {
+            color: inherit;
+            text-underline-offset: 0.2em;
+        }
+
+        :where(a, button):focus-visible {
+            outline: 2px solid var(--green);
+            outline-offset: 3px;
+        }
+
+        .site-header :focus-visible, .hero :focus-visible {
+            outline-color: var(--accent);
+        }
+
+        .frame {
+            width: min(100% - 2 * var(--gutter), 58rem);
+            margin-inline: auto;
+        }
+
+        .skip-link {
+            position: fixed;
+            z-index: 3;
+            inset: 0.75rem auto auto var(--gutter);
+            padding: 0.65rem 1rem;
+            border-radius: 0.5rem;
+            background: var(--paper);
+            color: var(--ink);
+            transform: translateY(-150%);
+        }
+
+        .skip-link:focus {
+            transform: none;
+        }
+
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 2;
+            background: var(--forest);
+            color: var(--light);
+            border-bottom: 1px solid rgb(247 248 237 / 17%);
+        }
+
+        .site-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0 1.5rem;
+            padding-block: 0.375rem;
+        }
+
+        .identity {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.625rem;
+            min-height: 2.75rem;
+            font-weight: 600;
+            font-size: 0.875rem;
+            line-height: 1.3;
+            margin-right: auto;
+            text-decoration: none;
+        }
+
+        .monogram {
+            display: grid;
+            place-items: center;
+            width: 2rem;
+            height: 2rem;
+            flex-shrink: 0;
+            border: 1px solid rgb(222 239 171 / 50%);
+            border-radius: 50%;
+            color: var(--accent);
+            font-size: 0.7rem;
+            letter-spacing: 0.04em;
+        }
+
+        .print-url {
+            display: none;
+        }
+
+        .hero {
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            background: var(--forest);
+            color: var(--light);
+        }
+
+        .hero-image, .hero::after {
+            position: absolute;
+            inset: 0 0 0 auto;
+            height: 100%;
+            width: 55%;
+        }
+
+        .hero-image {
+            object-fit: cover;
+            object-position: 66% 55%;
+        }
+
+        .hero::after {
+            content: "";
+            width: 56%;
+            background:
+                linear-gradient(90deg, var(--forest) 3%, rgb(16 27 22 / 88%) 24%, transparent 60%),
+                linear-gradient(0deg, rgb(16 27 22 / 34%), transparent 66%);
+        }
+
+        .hero-inner {
+            position: relative;
+            z-index: 1;
+            padding-block: clamp(1.5rem, 2.5vw, 2.5rem);
+        }
+
+        h1 {
+            font-size: clamp(2.25rem, 5vw, 4.25rem);
+            font-weight: 600;
+            letter-spacing: -0.05em;
+            line-height: 1.06;
+            text-wrap: balance;
+        }
+
+        .summary {
+            width: min(68%, 40rem);
+            margin-top: 0.25rem;
+            color: #dce4d8;
+            text-wrap: pretty;
+        }
+
+        .contact {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0 1.25rem;
+            width: fit-content;
+            max-width: 100%;
+            margin-top: 0.25rem;
+            color: #dce4d8;
+            font-size: 0.875rem;
+            font-style: normal;
+        }
+
+        .contact-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0 1rem;
+        }
+
+        .profile-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            min-height: 2.75rem;
+            color: var(--light);
+            font-weight: 600;
+            text-decoration: underline rgb(222 239 171 / 65%);
+        }
+
+        .profile-link span[aria-hidden] {
+            color: var(--accent);
+        }
+
+        .profile-link:active {
+            color: var(--accent);
+        }
+
+        .reader {
+            padding-block: clamp(1.5rem, 2.5vw, 2.25rem) 2.5rem;
+        }
+
+        .contents {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0 0.5rem;
+        }
+
+        .contents a {
+            display: flex;
+            align-items: center;
+            min-height: 2.75rem;
+            padding: 0.375rem 0.6rem;
+            border-radius: 0.5rem;
+            color: #dce4d8;
+            font-size: 0.875rem;
+            font-weight: 600;
+            line-height: 1.3;
+            text-decoration: none;
+            touch-action: manipulation;
+        }
+
+        .contents a:active, .contents a[aria-current] {
+            color: var(--accent);
+            text-decoration: underline;
+            text-underline-offset: 0.4em;
+        }
+
+        @media (hover: hover) {
+            .contents a:hover {
+                color: var(--accent);
+            }
+
+            .profile-link:hover {
+                text-decoration-color: var(--accent);
+            }
+        }
+
+        .reader > section + section {
+            margin-top: var(--section-gap);
+            padding-top: var(--section-gap);
+            border-top: 1px solid var(--rule);
+        }
+
+        h2 {
+            margin-bottom: 1rem;
+            font-size: clamp(1.5rem, 2.25vw, 2rem);
+            font-weight: 600;
+            letter-spacing: -0.035em;
+            line-height: 1.12;
+        }
+
+        h3 {
+            font-weight: 650;
+            font-size: 1.12rem;
+            letter-spacing: -0.02em;
+            line-height: 1.3;
+        }
+
+        .entry + .entry {
+            margin-top: 1.25rem;
+        }
+
+        .entry-meta {
+            margin-top: 0.15rem;
+            color: var(--muted);
+            font-size: 0.875rem;
+        }
+
+        .details {
+            padding-inline-start: 1.12em;
+            list-style: disc;
+        }
+
+        #experience .details, #experience .entry-meta + p {
+            margin-top: 0.35rem;
+        }
+
+        .details li + li {
+            margin-top: 0.3rem;
+        }
+
+        .details li::marker {
+            color: var(--green);
+        }
+
+        .skills-list > div + div {
+            margin-top: 0.375rem;
+        }
+
+        .skills-list dt, .skills-list dd {
+            display: inline;
+        }
+
+        .skills-list dt {
+            font-weight: 650;
+        }
+
+        .skills-list dt::after {
+            content: " ·";
+        }
+
+        .skills-list dd {
+            color: var(--muted);
+        }
+
+        @media screen and (max-width: 46rem) {
+            .hero-image, .hero::after {
+                width: 100%;
+            }
+
+            .hero-image {
+                object-position: 62% center;
+            }
+
+            .hero::after {
+                background: linear-gradient(90deg, var(--forest), rgb(16 27 22 / 92%) 47%, rgb(16 27 22 / 57%));
+            }
+
+            .summary {
+                width: 100%;
+            }
+
+            .identity span:last-child {
+                display: none;
+            }
+
+            .site-bar, .contents {
+                gap: 0;
+            }
+        }
+
+        @media screen and (max-width: 34rem) {
+            .identity {
+                display: none;
+            }
+
+            .site-bar {
+                width: calc(100% - 1rem);
+            }
+
+            .contents {
+                flex: 1;
+                justify-content: space-evenly;
+            }
+
+            .contents a {
+                font-size: 0.8125rem;
+                padding-inline: 0.25rem;
+            }
+        }
+
+        @media (max-height: 26rem), (max-width: 20rem) {
+            .site-header {
+                position: static;
+            }
+
+            html {
+                scroll-padding-top: 1rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            html {
+                scroll-behavior: smooth;
+            }
+
+            .profile-link {
+                transition: transform 130ms ease-out;
+            }
+
+            .profile-link:active {
+                transform: scale(0.97);
+                transition: none;
+            }
+        }
+
+        @page {
+            margin: 0;
+        }
+
         @media print {
-            main {
-                flex-direction: column;
+            body {
+                --section-gap: 14pt;
+                /* Reserve the paper margins inside the page, away from browser headers. */
+                padding: 13mm;
+                background: #fff;
+                color: var(--ink);
+                font-family: Arial, sans-serif;
+                font-size: 10.5pt;
+                line-height: 1.34;
+                text-wrap: pretty;
             }
-            main :nth-child(1) {
-                order: 0;
+
+            .skip-link, .site-header, .hero-image, .hero::after,
+            .profile-label, .profile-link span[aria-hidden] {
+                display: none;
             }
-            main :nth-child(2) {
-                order: 3;
+
+            .frame {
+                width: 100%;
             }
-            main :nth-child(3) {
-                order: 1;
+
+            .hero {
+                background: none;
+                color: inherit;
+                overflow: visible;
             }
-            main :nth-child(4) {
-                order: 4;
+
+            .hero-inner {
+                padding: 0 0 var(--section-gap);
             }
-            main :nth-child(5) {
-                order: 2;
+
+            h1 {
+                color: var(--forest);
+                font: bold 27pt/1.1 Georgia, serif;
+                letter-spacing: -0.03em;
             }
-            main :nth-child(6) {
-                order: 4;
+
+            .contact, .contact-links {
+                gap: 0 12pt;
             }
-            main :nth-child(7) {
-                order: 4;
+
+            .contact {
+                margin-top: 3pt;
+                color: var(--muted);
+                font-size: 9.5pt;
             }
-            main :nth-child(8) {
-                order: 4;
+
+            .profile-link {
+                min-height: 0;
+                color: var(--green);
+                font-weight: 400;
+                text-decoration-color: #a3b6a2;
+            }
+
+            .print-url {
+                display: inline;
+            }
+
+            .summary {
+                width: 100%;
+                margin-top: 6pt;
+                padding-top: 6pt;
+                border-top: 1.5pt solid var(--green);
+                color: inherit;
+                text-wrap: balance;
+            }
+
+            .reader, .reader > section + section {
+                padding: 0;
+                border: 0;
+            }
+
+            h2 {
+                display: flex;
+                align-items: center;
+                gap: 7pt;
+                margin-bottom: 7pt;
+                color: var(--green);
+                font-size: 10pt;
+                letter-spacing: 0.095em;
+                text-transform: uppercase;
+            }
+
+            h2::after {
+                content: "";
+                flex: 1;
+                border-top: 0.7pt solid #a3b6a2;
+            }
+
+            h3 {
+                font-size: 11pt;
+                letter-spacing: normal;
+            }
+
+            .entry-meta {
+                margin: 0;
+                font-size: 9.5pt;
+            }
+
+            .entry + .entry {
+                margin-top: 10pt;
+            }
+
+            #experience .details, #experience .entry-meta + p, .details li + li,
+            .skills-list > div + div {
+                margin-top: 3pt;
+            }
+
+            .skills-list dd {
+                color: inherit;
+            }
+
+            h2, h3 {
+                break-after: avoid;
+            }
+
+            .entry, .skills-list > div, #education, li {
+                break-inside: avoid;
+            }
+        }
+
+        @media print and (min-height: 285mm) {
+            body {
+                --section-gap: 17pt;
+                line-height: 1.4;
             }
         }
     </style>
 </head>
 
-<body class="print:bg-white print:min-h-screen subpixel-antialiased">
-    <main class="font-firago flex flex-wrap px-3 py-3 bg-gray-400 md:px-20 lg:px-64 print:px-10 print:bg-white">
-        <!-- Name:Start -->
-        <section class="bg-gray-200 p-4 flex items-center sm:flex-row border-b w-full print:bg-white print:border-none">
-            <div class="initials-container mr-5 text-base leading-none text-white bg-gray-700 font-medium print:bg-black px-3" style="padding-bottom: 0.6875rem; padding-top: 0.6875rem; /*11px*/">
-                <div class="initial text-center" style="padding-bottom: 0.1875rem; /*3px*/">R</div>
-                <div class="text-center initial">D</div>
-            </div>
-            <h1 class="mx-4 text-base text-3xl font-medium">Rituparna Das</h1>
-        </section>
-        <!-- Name:End -->
+<body id="top">
+    <a class="skip-link" href="#resume">Skip to résumé</a>
 
-        <!-- Education:Start -->
-        <section class="bg-gray-200 p-4 lg:w-6/12 border-b lg:border-r w-full print:bg-white print:border-none">
-            <h1 class="text-indigo-400 text-base sm:text-lg md:text-xl lg:text-2xl xl:text-xl font-medium">Education</h1>
-            <div class="p-1 my-2">
-                <ul>
-                    <li class="font-medium">Tezpur Central University</li>
-                    <li class="font-normal text-gray-700">2017 - 2021 | Bachelor's Degree (Btech.) in Computer Science & Engineering </li>
-                </ul>
-                <ul>
-                    <li class="font-medium">CNB College</li>
-                    <li class="font-normal text-gray-700">2014 - 2016 | XII (Senior Secondary), Science (2016)</li>
-                </ul>
-            </div>
-        </section>
-        <!-- Education:End -->
+    <header class="site-header">
+        <div class="site-bar frame">
+            <a class="identity" href="#top" aria-label="Rituparna Das, back to top">
+                <span class="monogram" aria-hidden="true">RD</span>
+                <span>Rituparna Das</span>
+            </a>
+            <nav class="contents" aria-label="Résumé sections">
+                <a href="#experience">Experience</a>
+                <a href="#skills">Skills</a>
+                <a href="#education">Education</a>
+            </nav>
+        </div>
+    </header>
 
-        <!-- Contact:Start -->
-        <section class="bg-gray-200 p-4 border-b sm:border-r flex-grow lg:w-6/12 print:bg-white print:border-none print:p-1">
-            <h1 class="text-indigo-400 text-base sm:text-lg md:text-xl lg:text-2xl xl:text-xl font-medium print:hidden">Contact</h1>
-            <div class="p-1 my-2 print:flex print:flex-row print:border-b">
-                <ul class="print:flex print:flex-row">
-                    <li class="print:mx-2">Kaziranga, Assam, India</li>
-                    <li class="print:mx-2"><a href="mailto:ri2parna@outlook.com" class="hover:text-gray-600">ri2parna@outlook.com ↗</a></li>
-                    <li class="print:mx-2">+91 8761980805</li>
-                    <li class="print:mx-2"><a id="linkd" href="https://rituparna.now.sh" target="_blank" rel="noopener noreferrer" class="hover:text-gray-600">rituparna.now.sh ↗</a></li>
-                </ul>
+    <main id="resume" tabindex="-1">
+        <header class="hero">
+            <img class="hero-image" src="./assets/storage-detail.jpg" width="1672" height="941" alt="" fetchpriority="high">
+            <div class="hero-inner frame">
+                <h1>Rituparna Das</h1>
+                <address class="contact" id="contact" aria-label="Contact">
+                    <p>Bengaluru, India</p>
+                    <div class="contact-links">
+                        <a class="profile-link" href="https://linkedin.com/in/rituparna-das/"><span class="profile-label">LinkedIn</span><span class="print-url">linkedin.com/in/rituparna-das</span><span aria-hidden="true">↗</span></a>
+                        <a class="profile-link" href="https://github.com/Ri2parna" target="_blank" rel="noopener noreferrer"><span class="profile-label">GitHub</span><span class="print-url">github.com/Ri2parna</span><span aria-hidden="true">↗</span></a>
+                    </div>
+                </address>
+                <p class="summary" id="summary">Engineer with 4+ years in software development and test automation at Nutanix and Dell EMC. Built Python developer tools, REST API integrations, and CI/CD workflows for enterprise storage and disaster recovery.</p>
             </div>
-        </section>
-        <!-- Contact:End -->
+        </header>
 
-        <!-- CourseWork:Start -->
-        <!-- <section class="bg-gray-200 p-4 lg:w-6/12 print:w-full border-b lg:border-r flex-grow print:bg-white print:border-none">
-            <h1 class="text-indigo-400 text-base sm:text-lg md:text-xl lg:text-2xl xl:text-xl font-medium">Course Work</h1>
-            <div class="p-1 my-2">
-                <ol>
-                    <li class="font-medium print:font-normal">Introduction to Internet of Things</li>
-                    <li class="font-normal text-gray-700"> ● Ranked among top 5% in a class of 7675 Students</li>
-                    <li class="font-medium print:font-normal">DataStructures & Algorithms in Python</li>
-                </ol>
-            </div>
-        </section> -->
-        <!-- CourseWork:End -->
+        <div class="reader frame">
+            <section id="experience">
+                <h2>Professional Experience</h2>
+                <article class="entry">
+                    <h3>Member of Technical Staff 2, Nutanix</h3>
+                    <p class="entry-meta">December 2024 - Present • Disaster Recovery team • Quality Engineering (SDET)</p>
+                    <ul class="details">
+                        <li>Built an automated diagnostic tool that collects logs across 4+ servers and integrates with Jira, reducing log collection time by approximately 50% and supporting daily use within a 30-member engineering team.</li>
+                        <li>Developed a self-service provisioning tool that automatically deploys new builds and makes preconfigured test environments available for reservation, reducing wait times for urgent defect verification.</li>
+                        <li>Developed and maintained Python-based automation for disaster recovery workflows using REST APIs, validating IPv6 support, recovery point retention policies, and replication bandwidth limits across hyperconverged infrastructure.</li>
+                        <li>Developing a shared hosting platform for containerized internal tools using Docker and virtual machines to eliminate dependencies on individual developer workstations.</li>
+                    </ul>
+                </article>
+                <article class="entry">
+                    <h3>Quality Engineer 1, Dell EMC</h3>
+                    <p class="entry-meta">February 2022 - December 2024 • VMware HostApps and BaseOS</p>
+                    <ul class="details">
+                        <li>Built a Python SDK for disaster recovery REST APIs and a test framework for PowerMax integration with VMware Site Recovery Manager. Automated failover checks across storage nodes, reducing manual validation effort by 50%.</li>
+                        <li>Shortened the release cycle from 3 days to 1.5 days by automating release workflows with Python and Jenkins.</li>
+                        <li>Improved Unisphere UI test stability by 50% with a Python and Selenium framework for behavior-driven development (BDD). The team adopted it as its standard.</li>
+                        <li>Developed Python and React dashboards that 10+ engineers used to track test results.</li>
+                        <li>Extended PowerMaxOS installation and upgrade automation and validated high-availability features.</li>
+                    </ul>
+                </article>
+                <article class="entry">
+                    <h3>Research Intern, IIIT Guwahati</h3>
+                    <p class="entry-meta">May 2020 - July 2020</p>
+                    <p>Applied formal verification with ProVerif to analyze cryptographic protocols and mitigate privacy risks in an emergency response scheduling system.</p>
+                </article>
+            </section>
 
-        <!-- Skills:Start -->
-        <section class="bg-gray-200 p-4 w-full print:w-full print:order-1 border-b w-full print:bg-white print:border-none">
-            <h1 class="text-indigo-400 text-base sm:text-lg md:text-xl lg:text-2xl xl:text-xl font-medium">Skills</h1>
-            <div class="p-1 my-1 leading-loose">
-                <ol>
-                    <li class="font-normal text-gray-700">
-                        <span>Tools & Technologies: </span>
-                        <span class="bg-gray-500 print:bg-gray-100 bg-opacity-50 p-1 rounded-sm">Linux</span>
-                        <span class="bg-gray-500 print:bg-gray-100 bg-opacity-50 p-1 rounded-sm">Heroku</span>
-                        <span class="bg-gray-500 print:bg-gray-100 bg-opacity-50 p-1 rounded-sm">Docker</span>
-                    </li>
-                </ol>
-                <ol>
-                    <li class="font-normal text-gray-700">
-                        <span>Programming Languages: </span>
-                        <span class="bg-gray-500 print:bg-gray-100 bg-opacity-50 p-1 rounded-sm">Python</span>
-                        <span class="bg-gray-500 print:bg-gray-100 bg-opacity-50 p-1 rounded-sm">C++</span>
-                        <span class="bg-gray-500 print:bg-gray-100 bg-opacity-50 p-1 rounded-sm">C</span>
-                        <span class="bg-gray-500 print:bg-gray-100 bg-opacity-50 p-1 rounded-sm">JavaScript</span>
-                    </li>
-                </ol>
-                <ol>
-                    <li class="font-normal text-gray-700">
-                        <span>Web Development: </span>
-                        <span class="bg-gray-500 print:bg-gray-100 bg-opacity-50 p-1 rounded-sm">HTML5</span>
-                        <span class="bg-gray-500 print:bg-gray-100 bg-opacity-50 p-1 rounded-sm">CSS3</span>
-                        <span class="bg-gray-500 print:bg-gray-100 bg-opacity-50 p-1 rounded-sm">Flask</span>
-                        <span class="bg-gray-500 print:bg-gray-100 bg-opacity-50 p-1 rounded-sm">JavaScript</span>
-                        <span class="bg-gray-500 print:bg-gray-100 bg-opacity-50 p-1 rounded-sm">ExpressJs</span>
-                        <span class="bg-gray-500 print:bg-gray-100 bg-opacity-50 p-1 rounded-sm">Nodejs</span>
-                        <span class="bg-gray-500 print:bg-gray-100 bg-opacity-50 p-1 rounded-sm">React Native</span>
-                    </li>
-                </ol>
-                <ol>
-                    <li class="font-normal text-gray-700">
-                        <span>Databases: </span>
-                        <span class="bg-gray-500 print:bg-gray-100 bg-opacity-50 p-1 rounded-sm">MySQL</span>
-                        <span class="bg-gray-500 print:bg-gray-100 bg-opacity-50 p-1 rounded-sm">MongoDB</span>
-                    </li>
-                </ol>
-            </div>
-        </section>
-        <!-- Skills:End -->
+            <section id="skills">
+                <h2>Technical Skills</h2>
+                <dl class="skills-list">
+                    <div>
+                        <dt>Software development</dt>
+                        <dd>Python, JavaScript, React, REST APIs, SDK development</dd>
+                    </div>
+                    <div>
+                        <dt>Platform engineering</dt>
+                        <dd>Infrastructure automation, Linux, Docker, Jenkins, CI/CD, Git</dd>
+                    </div>
+                    <div>
+                        <dt>Test automation</dt>
+                        <dd>pytest, Selenium, Playwright, API testing, BDD</dd>
+                    </div>
+                    <div>
+                        <dt>Storage and virtualization</dt>
+                        <dd>VMware Site Recovery Manager, PowerMax, disaster recovery, high availability</dd>
+                    </div>
+                </dl>
+            </section>
 
-        <!-- Projects: Start -->
-        <section class="bg-gray-200 p-4 border-b self-stretch w-full print:bg-white print:border-none">
-            <h1 class="text-indigo-400 text-base sm:text-lg md:text-xl lg:text-2xl xl:text-xl font-medium">Projects</h1>
-            <div class="p-1 my-2">
-                <div class="font-semibold text-gray-900 flex justify-between">
-                    <a href="https://github.com/Ri2parna/Deuka" class="hover:underline">Deuka-The blogging platform↗</a>
-                    <p class="font-medium text-blue-900 italic">React Native</p>
-                </div>
-                <div class="p-1 my-2">
-                    <ol class="font-normal text-gray-700">
-                        <li>Course Project • Oct 2020 - Ongoing</li>
-                        <li>A blogging platform built with not intrusiveness and usability in mind
-                        </li>
-                        <li>Languages used: Expo, React Native and Express.Js
-                        </li>
-                    </ol>
-                </div>
-                <div class="font-semibold text-gray-900 flex justify-between">
-                    <a href="https://xomidhanassam.in" class="hover:underline">RaktaSanjeevani↗</a>
-                    <p class="font-medium text-blue-900 italic">React, MongoDB</p>
-                </div>
-                <div class="p-1 my-2">
-                    <ol class="font-normal text-gray-700">
-                        <li>Course Project • Oct 2020 - Ongoing</li>
-                        <li>A group project to develop a platform for hospitals to collaborate together to make the process of blood donation
-easier, quicker and efficient for the donors.
-                        </li>
-                        <li>The Platform could also enable the hospitals to share vital blood related information with each other.
-                        </li>
-                      <li>Initially developed for request and donation of plasma by covid-19 infected patients
-                      </li>
-                      <li>Languages used: React, Postgres, Node.js, Express.js
-                      </li>
-                    </ol>
-                </div>
-                <div class="font-semibold text-gray-900 flex justify-between">
-                    <a href="https://git.io/JffYN" class="hover:underline">Protein Sequencing↗</a>
-                    <p class="font-medium text-blue-900 italic">Python,MongoDB</p>
-                </div>
-                <div class="p-1 my-2">
-                    <ol class="font-normal text-gray-700">
-                        <li>Course Project • Feb 2020 - June 2020</li>
-                        <li>Terminal based application for conversion of codon sequences to corresponding amino acid sequences
-                        </li>
-                        <li>Stored the data into a database and plotted the frequency and skew of codon sequence using Matplotlib
-                        </li>
-                    </ol>
-                </div>
-                <div class="font-semibold text-gray-900 flex justify-between">
-                    <a href="https://git.io/JffYD" class="hover:underline" target="_blank" rel="noopener noreferrer">TelegramBot to download instagram pictures and Youtube Videos↗</a>
-                    <p class="font-medium text-blue-900 italic">Python,API,Flask</p>
-                </div>
-                <div class="p-1 my-2">
-                    <ol>
-                        <li class="font-normal text-gray-700">Hobby Project • Feb, 2020</li>
-                        <li class="font-normal text-gray-700"></li>
-                        <li class="font-normal text-gray-700">Built a python Based bot to download YouTube videos and send it to the user via telegram.</li>
-                        <li class="font-normal text-gray-700">Deployed on a web server to be active at any given time.</li>
-                    </ol>
-                </div>
-                <div class="font-semibold text-gray-900 flex justify-between">
-                    <a href="https://git.io/Jfms4" class="hover:underline">Student Registration System↗</a>
-                    <p class="font-medium text-blue-900 italic">Php, MySQL</p>
-                </div>
-                <div class="p-1 my-2">
-                    <ol>
-                        <li class="font-normal text-gray-700">Database Course Project • 2019</li>
-                        <li class="font-normal text-gray-700">A Registration system for the students to register for their courses in the semester online via a web platform written
-in PHP
-                      </li>
-                        <li class="font-normal text-gray-700">Added an admin panel to check all the user registrations.</li>
-                        <li class="font-normal text-gray-700">Wrote SQL queries to view, edit, remove and store the available data to a MySQL database.</li>
-                      <li class="font-normal text-gray-700">Languages used: PHP, MySQL, HTML5, CSS3, JavaScript</li>
-                    </ol>
-                </div>
-                <div>
-                </div>
-            </div>
-        </section>
-        <!-- Projects:End -->
-        
-        <!-- Internship:Start -->
-        <section class="bg-gray-200 p-4 lg:w-full print:w-full border-b lg:border-r flex-grow print:bg-white print:border-none">
-          <h1 class="text-indigo-400 text-base sm:text-lg md:text-xl lg:text-2xl xl:text-xl font-medium">Relevant Experience</h1>
-          <div class="font-semibold text-gray-900 flex justify-between">
-            <p>Research Intern, IIIT-GUWAHATI</p>
-            <p class="font-medium text-blue-900 italic">Proverif</p>
-          </div>
-          <div class="p-1 my-2">
-            <ol>
-              <li class="font-normal text-gray-700">Summer Intern • Guwahati, Assam • May 2020 - Aug 2020</li>
-              <li class="font-normal text-gray-700">Information security related internship on learning about cryptographic protocols, their implementation, verification
-and study their applications in various use cases.
-              </li>
-              <li class="font-normal text-gray-700">Worked on a model to reduce privacy risks in a emergency response scheduling system protocol</li>
-            </ol>
-          </div>
-        </section>
-        <!-- Internship:End -->
-
-        <!-- Achievements:Start -->
-        <section class="bg-gray-200 p-4 lg:w-6/12 sm:border-r w-full border-b print:bg-white print:border-none">
-            <h1 class="text-indigo-400 text-base sm:text-lg md:text-xl lg:text-2xl xl:text-xl font-medium">Achievements</h1>
-            <div class="p-1 my-2">
-                <ol class="font-normal text-gray-700 text-gray-700">
-                    <li>One of the thirty finalist teams, Startup India Assam Yatra (2019)</li>
-                    <li>Bronze, University Writing Competition (2019)</li>
-                </ol>
-            </div>
-        </section>
-        <!-- Achievements:End -->
-
-        <!-- Positions of Interest:Start -->
-        <section class="bg-gray-200 p-4 lg:w-6/12 self-stretch w-full print:bg-white">
-            <h1 class="text-indigo-400 text-base sm:text-lg md:text-xl lg:text-2xl xl:text-xl font-medium">Positions of Interest</h1>
-            <div class="p-1 my-2">
-                <ol class="font-normal text-gray-800">
-                    <li>Placement Co-Coordinator for the Computer Science Department for the 2021 Batch</li>
-                    <li>Webmaster for the Entrepreneurship Cell Website of the University</li>
-                    <li>Core Member of CRY - Tezpur University (NGO) for 2018</li>
-                </ol>
-            </div>
-        </section>
-        <!-- Positions of Interest:End -->
+            <section id="education">
+                <h2>Education</h2>
+                <h3>Tezpur University</h3>
+                <p>Bachelor of Technology (B.Tech) in Computer Science and Engineering</p>
+                <p class="entry-meta">August 2017 - July 2021</p>
+            </section>
+        </div>
     </main>
+
+    <script>
+        const sectionLinks = document.querySelectorAll('.contents a');
+
+        function markCurrentSection() {
+            for (const link of sectionLinks) {
+                if (link.hash === window.location.hash) {
+                    link.setAttribute('aria-current', 'location');
+                } else {
+                    link.removeAttribute('aria-current');
+                }
+            }
+        }
+
+        window.addEventListener('hashchange', markCurrentSection);
+        markCurrentSection();
+    </script>
 </body>
 
 </html>
