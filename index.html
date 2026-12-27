@@ -275,6 +275,13 @@
             line-height: 1.3;
         }
 
+        h4 {
+            margin: 0.55em 0 0;
+            font-size: 1em;
+            font-weight: 650;
+            line-height: 1.2;
+        }
+
         .entry + .entry {
             margin-top: 1.25rem;
         }
@@ -399,14 +406,14 @@
 
         @media print {
             body {
-                --section-gap: 14pt;
+                --section-gap: 12pt;
                 /* Reserve the paper margins inside the page, away from browser headers. */
-                padding: 13mm;
+                padding: 11mm;
                 background: #fff;
                 color: var(--ink);
                 font-family: Arial, sans-serif;
                 font-size: 10.5pt;
-                line-height: 1.34;
+                line-height: 1.3;
                 text-wrap: pretty;
             }
 
@@ -510,7 +517,7 @@
                 color: inherit;
             }
 
-            h2, h3 {
+            h2, h3, h4 {
                 break-after: avoid;
             }
 
@@ -522,7 +529,7 @@
         @media print and (min-height: 285mm) {
             body {
                 --section-gap: 17pt;
-                line-height: 1.4;
+                line-height: 1.36;
             }
         }
     </style>
@@ -568,27 +575,32 @@
                     <h3>Member of Technical Staff 2, Nutanix</h3>
                     <p class="entry-meta">December 2024 - Present • Disaster Recovery team • Quality Engineering (SDET)</p>
                     <ul class="details">
-                        <li>Built an automated diagnostic tool that collects logs across 4+ servers and integrates with Jira, reducing log collection time by approximately 50% and supporting daily use within a 30-member engineering team.</li>
-                        <li>Developed a self-service provisioning tool that automatically deploys new builds and makes preconfigured test environments available for reservation, reducing wait times for urgent defect verification.</li>
+                        <li>Built a diagnostic tool that collects logs from 4+ servers and links them to Jira tickets, cutting collection time by an estimated 50%. Engineers on a 30-person team use it daily.</li>
+                        <li>Developed a self-service provisioning tool that automatically deploys new builds, enabling engineers to reserve test environments for urgent defect verification.</li>
                         <li>Developed and maintained Python-based automation for disaster recovery workflows using REST APIs, validating IPv6 support, recovery point retention policies, and replication bandwidth limits across hyperconverged infrastructure.</li>
-                        <li>Developing a shared hosting platform for containerized internal tools using Docker and virtual machines to eliminate dependencies on individual developer workstations.</li>
+                        <li>Developing a Docker-based platform to move internal tools from individual developer workstations to shared virtual machines.</li>
                     </ul>
                 </article>
                 <article class="entry">
-                    <h3>Quality Engineer 1, Dell EMC</h3>
-                    <p class="entry-meta">February 2022 - December 2024 • VMware HostApps and BaseOS</p>
+                    <h3>Quality Engineer 1 (Automation), Dell EMC</h3>
+                    <p class="entry-meta">February 2022 - December 2024</p>
+                    <h4>VMware HostApps team</h4>
                     <ul class="details">
-                        <li>Built a Python SDK for disaster recovery REST APIs and a test framework for PowerMax integration with VMware Site Recovery Manager. Automated failover checks across storage nodes, reducing manual validation effort by 50%.</li>
-                        <li>Shortened the release cycle from 3 days to 1.5 days by automating release workflows with Python and Jenkins.</li>
-                        <li>Improved Unisphere UI test stability by 50% with a Python and Selenium framework for behavior-driven development (BDD). The team adopted it as its standard.</li>
-                        <li>Developed Python and React dashboards that 10+ engineers used to track test results.</li>
-                        <li>Extended PowerMaxOS installation and upgrade automation and validated high-availability features.</li>
+                        <li>Validated the integration of PowerMax storage arrays with VMware Site Recovery Manager (SRM) for disaster recovery workflows.</li>
+                        <li>Developed a Python SDK wrapping disaster recovery REST APIs and automated end-to-end failover validation across multiple storage nodes, reducing manual validation effort by 50%.</li>
+                    </ul>
+                    <h4>BaseOS team</h4>
+                    <ul class="details">
+                        <li>Developed Python automation scripts and integrated them into Jenkins CI/CD pipelines, reducing the PowerMaxOS release cycle from 3 days to 1.5 days.</li>
+                        <li>Extended the automation framework for PowerMaxOS installation and upgrade validation across storage arrays.</li>
+                        <li>Led testing for a Unisphere component and validated high-availability features across PowerMax applications.</li>
+                        <li>Implemented automated UI tests using a behavior-driven development (BDD) framework with Python and Selenium, improving UI test stability by 50%.</li>
                     </ul>
                 </article>
                 <article class="entry">
                     <h3>Research Intern, IIIT Guwahati</h3>
                     <p class="entry-meta">May 2020 - July 2020</p>
-                    <p>Applied formal verification with ProVerif to analyze cryptographic protocols and mitigate privacy risks in an emergency response scheduling system.</p>
+                    <p>Applied formal verification with ProVerif to assess privacy risks in an emergency response scheduling protocol.</p>
                 </article>
             </section>
 
@@ -597,7 +609,7 @@
                 <dl class="skills-list">
                     <div>
                         <dt>Software development</dt>
-                        <dd>Python, JavaScript, React, REST APIs, SDK development</dd>
+                        <dd>Python, REST APIs, SDK development</dd>
                     </div>
                     <div>
                         <dt>Platform engineering</dt>
